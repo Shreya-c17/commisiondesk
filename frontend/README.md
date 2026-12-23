@@ -1,16 +1,9 @@
-# React + Vite
+# CommissionDesk frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Run from frontend: npm install (if dependencies are missing), then npm run dev. The API defaults to http://localhost:8000. Copy .env.example to .env.local to override it. Start the existing backend separately and enter the ADMIN_KEY from its private environment when prompted. Never put the admin key or MCP secret in Vite environment variables.
 
-Currently, two official plugins are available:
+Run npm run build to produce dist. Deploy to Vercel with frontend as root directory, Vite preset, npm run build and dist output. Set VITE_API_BASE_URL to the public HTTPS backend URL. Add your exact Vercel origin to the backend CORS_ORIGINS, alongside local development origins, and redeploy the backend. vercel.json enables SPA route refreshes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Employee statement links are private bearer-style links. Share only with their intended recipient. The app displays approved statements only. Payout approval records an approved commission liability and does not transfer money.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The demo uses fictional data and shared admin authorization. Claude is connected independently using the private MCP URL from the backend deployment administrator. No AI inference API is called by the frontend.
