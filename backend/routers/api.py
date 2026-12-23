@@ -1,8 +1,6 @@
 ﻿import csv
 import io
-import os
-import secrets
-from fastapi import APIRouter, Depends, HTTPException, Header
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -12,12 +10,7 @@ from schemas import EmployeeInput, PlanInput, SaleInput, Simulation, MonthInput
 from services.business import *
 from services.commission_engine import calculate
 
-def admin(x_admin_key: str = Header(default="")):
-    key = os.getenv("ADMIN_KEY", "")
-    if not key or not secrets.compare_digest(x_admin_key, key):
-        raise HTTPException(401, "Admin key required")
-
-router = APIRouter(prefix="/api", dependencies=[Depends(admin)])
+router = APIRouter(prefix="/api")
 public = APIRouter(prefix="/api")
 
 @router.get("/dashboard")
@@ -124,4 +117,5 @@ def statement(token: str, db: Session = Depends(get_db)):
 @router.get("/activity")
 def activity(db: Session = Depends(get_db)):
     return [serialize(row) for row in db.scalars(select(ActivityLog).order_by(ActivityLog.id.desc()).limit(50))]
+
 
